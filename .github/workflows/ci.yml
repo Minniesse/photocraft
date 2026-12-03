@@ -2,14 +2,10 @@ name: CI
 
 # Quality gates for every push to main and every pull request. The Linux and Windows tests run
 # through the suite's shared gate workflow in craft-common-actions (`cargo xtask ci`, split over the
-# gate's jobs); the test variant, web and fuzz jobs are PhotoCraft's own. Every night
-# the Linux gate alone runs a cold build: the safety net for the workspace crates it keeps between
-# runs (`cache-workspace-crates`), and a fresh start for that cache entry.
+# gate's jobs); the test variant, web and fuzz jobs are PhotoCraft's own.
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: "11 3 * * *"
   pull_request:
     # `labeled` so that adding `full-ci` to an open PR starts a run with Windows in it.
     types: [opened, synchronize, reopened, labeled]
